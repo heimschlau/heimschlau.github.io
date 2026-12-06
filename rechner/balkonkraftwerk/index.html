@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balkonkraftwerk-Rechner 2026: Ertrag, Ersparnis und Amortisation | Heimschlau</title>
+<meta name="description" content="Kostenloser Balkonkraftwerk-Rechner: Wie viel Strom erzeugt dein Steckersolargerät, wie viel davon nutzt du selbst und wann hat es sich bezahlt gemacht? Mit Ausrichtung, Neigung, Verschattung und Speicher.">
+<link rel="canonical" href="https://heimschlau.github.io/rechner/balkonkraftwerk/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#14324A;background:#F3F7FA;line-height:1.6}
+a{color:#1F6E9C}
+header{background:#fff;border-bottom:1px solid #dde7ef}
+header .in,main,footer .in{max-width:960px;margin:0 auto;padding:0 20px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#14324A}
+.brand b{font-size:1.5rem;letter-spacing:-.02em}.brand b span{color:#1F6E9C}
+.brand small{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;color:#4A6A80;letter-spacing:.12em}
+nav a{margin-left:18px;text-decoration:none;font-weight:600}
+main{padding-top:28px;padding-bottom:48px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.3rem;margin:36px 0 8px}
+h3{font-size:1.05rem;margin:20px 0 4px}
+.lead{font-size:1.08rem;color:#2c4a60;margin-top:0}
+.card{background:#fff;border-radius:14px;padding:24px 28px;box-shadow:0 1px 3px rgba(20,50,74,.08)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}.card{padding:20px}}
+fieldset{border:0;margin:0 0 4px;padding:0}
+legend{font-weight:700;margin-bottom:6px;font-size:.95rem}
+label{display:block;font-size:.92rem;margin:12px 0 4px;font-weight:600}
+.hint{font-weight:400;color:#4A6A80;font-size:.82rem}
+input[type=number],select{width:100%;padding:9px 11px;border:1px solid #b9cbd8;border-radius:9px;font:inherit;background:#FFF4C2}
+input[type=number]:focus,select:focus{outline:2px solid #1F6E9C;outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.results{background:#183448;color:#fff;border-radius:14px;padding:22px 24px}
+.results h2{color:#fff;margin:0 0 12px;font-size:1.15rem}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:1.55rem;font-weight:800;line-height:1.2}
+.kpi .l{font-size:.8rem;color:#bcd3e3}
+.kpi.big{grid-column:span 2;background:#F6D55C;color:#14324A}
+.kpi.big .l{color:#3d4f5c}
+.chart{margin-top:16px}
+.chart svg{width:100%;height:auto;display:block}
+.note{font-size:.8rem;color:#bcd3e3;margin:10px 0 0}
+.badge{display:inline-block;background:#E8F1F7;color:#1F6E9C;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #dde7ef;vertical-align:top}
+th{background:#2A6F97;color:#fff;font-weight:600}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#E8F1F7;border-radius:14px;padding:18px 22px;margin-top:28px}
+.cta a.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:#1F6E9C;color:#fff;text-decoration:none;font-weight:700}
+details{background:#fff;border-radius:10px;padding:12px 16px;margin:8px 0;box-shadow:0 1px 2px rgba(20,50,74,.06)}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid #dde7ef;font-size:.9rem;color:#4A6A80}
+footer .in{padding-top:18px;padding-bottom:24px}
+footer a{margin-right:16px}
+.muted{color:#4A6A80}
+.warn{color:#8a5a00;background:#FFF4C2;border-radius:8px;padding:8px 12px;font-size:.88rem;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F6E9C"/><path d="M32 12 12 29h6v21h28V29h6z" fill="#fff"/><path d="M32 37h-6M32 37v-7M32 37h6" stroke="#F6D55C" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="37" r="4.5" fill="#F6D55C"/></svg><span><b>heim<span>schlau</span></b><small>SMART HOME · VORLAGEN</small></span></a>
+<nav><a href="/">Start</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+</div></header>
+
+<main>
+<p><span class="badge">Rechner</span><span class="badge">Stand Dezember 2026</span></p>
+<h1>Balkonkraftwerk-Rechner: Lohnt sich das für dich?</h1>
+<p class="lead">Trag ein, wie dein Steckersolargerät hängt – der Rechner schätzt, wie viel Strom es im Jahr erzeugt, wie viel du davon selbst nutzt, wie viel Geld du sparst und nach wie vielen Jahren es sich bezahlt gemacht hat.</p>
+
+<div class="card">
+<div class="calc">
+<form id="f" onsubmit="return false">
+<fieldset>
+<legend>Anlage</legend>
+<div class="row">
+<div><label for="wp">Modulleistung gesamt <span class="hint">(Wp)</span></label>
+<input type="number" id="wp" min="100" max="2000" step="10" value="860"></div>
+<div><label for="wr">Wechselrichter <span class="hint">(W)</span></label>
+<input type="number" id="wr" min="100" max="800" step="10" value="800"></div>
+</div>
+<div class="warn" id="w1"></div>
+<label for="region">Region</label>
+<select id="region">
+<option value="900">Norddeutschland (z. B. Hamburg, Bremen, Berlin)</option>
+<option value="960" selected>Mitte (z. B. NRW, Hessen, Sachsen)</option>
+<option value="1040">Süddeutschland (Baden-Württemberg, Bayern)</option>
+</select>
+<div class="row">
+<div><label for="dir">Ausrichtung</label>
+<select id="dir">
+<option value="S" selected>Süden</option>
+<option value="SO">Südost / Südwest</option>
+<option value="OW">Osten / Westen</option>
+</select></div>
+<div><label for="tilt">Neigung</label>
+<select id="tilt">
+<option value="0">Flach (0–15°)</option>
+<option value="30">Schräg (20–40°)</option>
+<option value="60">Steil (45–70°)</option>
+<option value="90" selected>Senkrecht am Geländer</option>
+</select></div>
+</div>
+<label for="shade">Verschattung</label>
+<select id="shade">
+<option value="1">Keine</option>
+<option value="0.9" selected>Leicht (z. B. Geländer, Baum am Morgen)</option>
+<option value="0.75">Mittel (einige Stunden am Tag)</option>
+<option value="0.6">Stark</option>
+</select>
+</fieldset>
+
+<fieldset>
+<legend style="margin-top:18px">Haushalt und Kosten</legend>
+<div class="row">
+<div><label for="base">Grundlast <span class="hint">(W, z. B. Kühlschrank, Router)</span></label>
+<input type="number" id="base" min="0" max="2000" step="10" value="150"></div>
+<div><label for="home">Tagsüber zu Hause?</label>
+<select id="home">
+<option value="0.30">Selten</option>
+<option value="0.40" selected>Teilweise</option>
+<option value="0.52">Meistens</option>
+</select></div>
+</div>
+<div class="row">
+<div><label for="bat">Speicher <span class="hint">(kWh nutzbar, 0 = keiner)</span></label>
+<input type="number" id="bat" min="0" max="10" step="0.1" value="0"></div>
+<div><label for="ev">Eigenverbrauch <span class="hint">(%, wird vorgeschlagen)</span></label>
+<input type="number" id="ev" min="5" max="100" step="1" value="50"></div>
+</div>
+<div class="row">
+<div><label for="price">Strompreis <span class="hint">(ct/kWh)</span></label>
+<input type="number" id="price" min="5" max="80" step="0.1" value="37"></div>
+<div><label for="cost">Anschaffung <span class="hint">(€, inkl. Speicher)</span></label>
+<input type="number" id="cost" min="0" max="10000" step="10" value="450"></div>
+</div>
+</fieldset>
+</form>
+
+<section class="results" aria-live="polite">
+<h2>Dein Ergebnis</h2>
+<div class="kpis">
+<div class="kpi big"><div class="v" id="r_save">–</div><div class="l">Ersparnis pro Jahr</div></div>
+<div class="kpi"><div class="v" id="r_yield">–</div><div class="l">Stromertrag pro Jahr</div></div>
+<div class="kpi"><div class="v" id="r_self">–</div><div class="l">davon selbst genutzt</div></div>
+<div class="kpi"><div class="v" id="r_pay">–</div><div class="l">bezahlt gemacht nach</div></div>
+<div class="kpi"><div class="v" id="r_20">–</div><div class="l">Ersparnis in 20 Jahren</div></div>
+<div class="kpi"><div class="v" id="r_co2">–</div><div class="l">weniger CO₂ pro Jahr</div></div>
+<div class="kpi"><div class="v" id="r_grid">–</div><div class="l">ohne Vergütung ins Netz</div></div>
+</div>
+<div class="chart"><svg id="chart" viewBox="0 0 480 170" role="img" aria-label="Geschätzter Ertrag pro Monat"></svg></div>
+<p class="note">Schätzung mit typischen Werten für Deutschland. Echte Erträge schwanken je nach Wetter und Standort um etwa ±10 %.</p>
+</section>
+</div>
+</div>
+
+<div class="cta">
+<div style="flex:1;min-width:240px"><b>Den eigenen Stromverbrauch im Griff behalten?</b><br>
+<span class="muted">Unsere Excel-Vorlagen für Haushaltsbudget und Finanzen gibt es als Sofort-Download im Heimschlau-Shop.</span></div>
+<a class="btn" href="https://www.etsy.com/de/shop/Heimschlau">Zum Heimschlau-Shop</a>
+</div>
+
+<h2>So rechnet der Balkonkraftwerk-Rechner</h2>
+<ol>
+<li><b>Ertrag:</b> Modulleistung × typischer Jahresertrag deiner Region (900–1.040 kWh je kWp bei optimaler Südausrichtung) × Faktor für Ausrichtung und Neigung × Verschattung. Ist die Modulleistung deutlich größer als der Wechselrichter, wird an sonnigen Mittagen ein Teil abgeregelt – auch das ist eingerechnet.</li>
+<li><b>Eigenverbrauch:</b> Nur Strom, den du im Moment der Erzeugung selbst verbrauchst, spart Geld. Der Vorschlag hängt davon ab, wie hoch deine Grundlast ist, ob du tagsüber zu Hause bist und ob ein Speicher Überschüsse für den Abend aufhebt. Du kannst den Wert selbst anpassen.</li>
+<li><b>Ersparnis:</b> selbst genutzte Kilowattstunden × dein Strompreis. Überschüsse fließen ohne Vergütung ins Netz.</li>
+<li><b>20 Jahre:</b> mit 0,5 % Leistungsverlust der Module pro Jahr und gleichbleibendem Strompreis.</li>
+</ol>
+
+<h3>Faktoren für Ausrichtung und Neigung (Richtwerte)</h3>
+<table>
+<tr><th>Neigung</th><th>Süden</th><th>Südost / Südwest</th><th>Osten / Westen</th></tr>
+<tr><td>Flach (0–15°)</td><td>88 %</td><td>88 %</td><td>86 %</td></tr>
+<tr><td>Schräg (20–40°)</td><td>100 %</td><td>95 %</td><td>85 %</td></tr>
+<tr><td>Steil (45–70°)</td><td>92 %</td><td>86 %</td><td>74 %</td></tr>
+<tr><td>Senkrecht am Geländer</td><td>70 %</td><td>66 %</td><td>55 %</td></tr>
+</table>
+
+<h2>Was gilt 2026 für Balkonkraftwerke?</h2>
+<ul>
+<li><b>Wechselrichter:</b> höchstens 800 W Einspeiseleistung.</li>
+<li><b>Modulleistung:</b> mit normalem Schuko-Stecker bis 960 Wp normgerecht, mit spezieller Energiesteckvorrichtung (z. B. Wieland) oder fest angeschlossen bis 2.000 Wp.</li>
+<li><b>Anmeldung:</b> nur im Marktstammdatenregister der Bundesnetzagentur, eine Meldung beim Netzbetreiber ist nicht mehr nötig.</li>
+<li><b>Mieter und Eigentümer:</b> Vermieter und Eigentümergemeinschaft dürfen ein Balkonkraftwerk nur noch in begründeten Fällen ablehnen. Sprich die Montage trotzdem vorher ab.</li>
+</ul>
+<p class="hint">Diese Übersicht ersetzt keine Beratung durch eine Elektrofachkraft. Für Montage und Anschluss gelten die Herstellerangaben.</p>
+
+<h2>Häufige Fragen</h2>
+<details><summary>Wie viel Strom erzeugt ein 800-Watt-Balkonkraftwerk im Jahr?</summary>
+<p>Bei guter Südausrichtung mit etwa 30° Neigung meist 700–850 kWh. Senkrecht am Balkongeländer sind es eher 500–600 kWh, nach Osten oder Westen ausgerichtet noch etwas weniger.</p></details>
+<details><summary>Lohnt sich ein Balkonkraftwerk mit Ost-West-Ausrichtung?</summary>
+<p>Oft ja: Der Ertrag ist niedriger, verteilt sich aber besser über den Tag. Dadurch nutzt du einen größeren Anteil selbst, vor allem morgens und am frühen Abend.</p></details>
+<details><summary>Lohnt sich ein Speicher?</summary>
+<p>Ein Speicher erhöht den Eigenverbrauch deutlich, kostet aber oft mehr als das Balkonkraftwerk selbst. Rechne beide Varianten mit dem Rechner durch: Speicher 0 und zum Beispiel 1,6 kWh mit den passenden Anschaffungskosten.</p></details>
+<details><summary>Was ist die Grundlast?</summary>
+<p>Der Strom, den dein Haushalt rund um die Uhr braucht – Kühlschrank, Router, Standby-Geräte. Typisch sind 80–250 W. Du findest den Wert, wenn du nachts deinen Zähler abliest oder ein Strommessgerät nutzt.</p></details>
+<details><summary>Bekomme ich Geld für den Strom, den ich ins Netz einspeise?</summary>
+<p>In der Regel nicht. Überschüsse von Balkonkraftwerken fließen meist ohne Vergütung ins Netz. Deshalb zählt für die Ersparnis vor allem der Eigenverbrauch.</p></details>
+
+<p class="hint" style="margin-top:28px">Quellen für Standardwerte: durchschnittlicher Haushaltsstrompreis 2026 laut BDEW-Strompreisanalyse (37,0 ct/kWh); CO₂-Emissionsfaktor des deutschen Strommix 2024 laut Umweltbundesamt (363 g/kWh). Alle Angaben ohne Gewähr.</p>
+</main>
+
+<footer><div class="in">© 2026 Heimschlau · <a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="https://www.etsy.com/de/shop/Heimschlau">Etsy-Shop</a></div></footer>
+
+<script>
+(function(){
+  var F = {
+    S:  {0:0.88, 30:1.00, 60:0.92, 90:0.70},
+    SO: {0:0.88, 30:0.95, 60:0.86, 90:0.66},
+    OW: {0:0.86, 30:0.85, 60:0.74, 90:0.55}
+  };
+  var MONTHS = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  var SHARE  = [0.030,0.050,0.080,0.110,0.130,0.135,0.135,0.120,0.090,0.060,0.035,0.025];
+  var CO2 = 0.363; // kg pro kWh, UBA 2024
+  var evTouched = false;
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(id, d){ var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : d; };
+  var fmt = function(v, dec){ return v.toLocaleString('de-DE', {minimumFractionDigits:dec||0, maximumFractionDigits:dec||0}); };
+  var clamp = function(v, a, b){ return Math.min(b, Math.max(a, v)); };
+
+  function calc(){
+    var wp = clamp(num('wp', 860), 0, 5000);
+    var wr = clamp(num('wr', 800), 50, 2000);
+    var spec = num('region', 960);
+    var orient = F[$('dir').value][$('tilt').value];
+    var shade = num('shade', 1);
+    var base = clamp(num('base', 150), 0, 5000);
+    var home = num('home', 0.4);
+    var bat = clamp(num('bat', 0), 0, 50);
+    var price = clamp(num('price', 37), 0, 200) / 100;
+    var cost = clamp(num('cost', 450), 0, 100000);
+
+    // Hinweise zu den Grenzen 2026
+    var w = [];
+    if (wr > 800) w.push('Für Balkonkraftwerke sind höchstens 800 W am Wechselrichter erlaubt.');
+    if (wp > 2000) w.push('Mehr als 2.000 Wp Modulleistung sind für ein Balkonkraftwerk nicht vorgesehen.');
+    else if (wp > 960) w.push('Über 960 Wp brauchst du eine Energiesteckvorrichtung (z. B. Wieland) oder einen festen Anschluss statt Schuko-Stecker.');
+    $('w1').style.display = w.length ? 'block' : 'none';
+    $('w1').textContent = w.join(' ');
+
+    // Ertrag mit Abregelung am Wechselrichter
+    var raw = wp / 1000 * spec * orient * shade;
+    var ratio = (wp * orient * shade) / wr;
+    var clip = clamp(0.15 * (ratio - 1.15), 0, 0.30);
+    var yieldKwh = raw * (1 - clip);
+
+    // Eigenverbrauch vorschlagen
+    var baseKwh = base / 1000 * 8760;
+    var k = yieldKwh > 0 ? baseKwh / yieldKwh : 1;
+    var share = clamp(home + 0.2 * (k - 1), 0.15, 0.85);
+    var direct = yieldKwh * share;
+    var surplus = yieldKwh - direct;
+    var fromBat = Math.min(bat * 250 * 0.9, surplus * 0.9, Math.max(0, baseKwh * 1.6 - direct));
+    var suggested = yieldKwh > 0 ? clamp((direct + fromBat) / yieldKwh, 0.05, 1) : 0;
+    if (!evTouched) $('ev').value = Math.round(suggested * 100);
+    var ev = clamp(num('ev', suggested * 100), 0, 100) / 100;
+
+    var selfKwh = yieldKwh * ev;
+    var save = selfKwh * price;
+    var pay = save > 0 ? cost / save : Infinity;
+    var save20 = 0;
+    for (var y = 0; y < 20; y++) save20 += save * Math.pow(0.995, y);
+
+    $('r_yield').textContent = fmt(yieldKwh) + ' kWh';
+    $('r_self').textContent = fmt(selfKwh) + ' kWh (' + fmt(ev * 100) + ' %)';
+    $('r_save').textContent = fmt(save) + ' €';
+    $('r_pay').textContent = isFinite(pay) ? fmt(pay, 1) + ' Jahren' : '–';
+    $('r_20').textContent = fmt(save20) + ' €';
+    $('r_co2').textContent = fmt(selfKwh * CO2) + ' kg';
+    $('r_grid').textContent = fmt(yieldKwh - selfKwh) + ' kWh';
+    chart(yieldKwh);
+  }
+
+  function chart(total){
+    var svg = $('chart'), W = 480, H = 170, pad = 22, bw = (W - 2 * 8) / 12;
+    var max = Math.max.apply(null, SHARE) * total || 1;
+    var s = '';
+    SHARE.forEach(function(p, i){
+      var v = p * total, h = (v / max) * (H - pad - 22);
+      var x = 8 + i * bw + 4, y = H - pad - h;
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw - 8).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="#F6D55C"/>';
+      s += '<text x="' + (x + (bw - 8) / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" fill="#E8F1F7" font-size="10" text-anchor="middle">' + Math.round(v) + '</text>';
+      s += '<text x="' + (x + (bw - 8) / 2).toFixed(1) + '" y="' + (H - 6) + '" fill="#bcd3e3" font-size="10" text-anchor="middle">' + MONTHS[i] + '</text>';
+    });
+    svg.innerHTML = '<title>Geschätzter Ertrag pro Monat in kWh</title>' + s;
+  }
+
+  document.querySelectorAll('#f input, #f select').forEach(function(el){
+    el.addEventListener('input', function(){ if (el.id === 'ev') evTouched = true; else if (['base','home','bat','wp','wr','region','dir','tilt','shade'].indexOf(el.id) >= 0) evTouched = false; calc(); });
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
