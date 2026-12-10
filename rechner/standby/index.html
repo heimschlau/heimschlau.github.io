@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standby-Rechner: Was kostet Standby-Strom im Jahr? | Heimschlau</title>
+<meta name="description" content="Kostenloser Standby-Rechner: Trag deine Geräte ein und sieh sofort, wie viel Standby-Strom dich im Jahr kostet und wie viel du mit einer schaltbaren Steckdosenleiste oder smarten Steckdosen sparst.">
+<link rel="canonical" href="https://heimschlau.de/rechner/standby/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#14324A;background:#F3F7FA;line-height:1.6}
+a{color:#1F6E9C}
+header{background:#fff;border-bottom:1px solid #dde7ef}
+header .in,main,footer .in{max-width:960px;margin:0 auto;padding:0 20px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#14324A}
+.brand b{font-size:1.5rem;letter-spacing:-.02em}.brand b span{color:#1F6E9C}
+.brand small{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;color:#4A6A80;letter-spacing:.12em}
+nav a{margin-left:18px;text-decoration:none;font-weight:600}
+main{padding-top:28px;padding-bottom:48px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.3rem;margin:36px 0 8px}
+.lead{font-size:1.08rem;color:#2c4a60;margin-top:0}
+.card{background:#fff;border-radius:14px;padding:24px 28px;box-shadow:0 1px 3px rgba(20,50,74,.08)}
+@media (max-width:760px){.card{padding:16px}}
+.badge{display:inline-block;background:#E8F1F7;color:#1F6E9C;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-right:6px}
+.muted,.hint{color:#4A6A80}.hint{font-size:.85rem}
+table.dev{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+table.dev input.n{min-width:170px}
+table.dev th{background:#2A6F97;color:#fff;font-weight:600;text-align:left;padding:8px;font-size:.82rem}
+table.dev td{padding:6px 8px;border-bottom:1px solid #dde7ef;vertical-align:middle}
+table.dev tr:nth-child(even) td{background:#F7FAFC}
+table.dev input[type=number],table.dev input[type=text]{width:100%;padding:7px 8px;border:1px solid #b9cbd8;border-radius:8px;font:inherit;background:#FFF4C2}
+table.dev input[type=number]{max-width:90px}
+table.dev td.cost{font-weight:700;white-space:nowrap;text-align:right}
+table.dev .del{background:none;border:0;color:#a33;font-size:1.2rem;cursor:pointer;padding:2px 6px}
+.wrap{overflow-x:auto}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.tools label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.tools select,.tools input{padding:8px 10px;border:1px solid #b9cbd8;border-radius:8px;font:inherit;background:#FFF4C2}
+button.add{background:#1F6E9C;color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.reset{background:#E8F1F7;color:#1F6E9C;border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.results{background:#183448;color:#fff;border-radius:14px;padding:22px 24px;margin-top:20px}
+.results h2{color:#fff;margin:0 0 12px;font-size:1.15rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:1.45rem;font-weight:800;line-height:1.2}
+.kpi .l{font-size:.8rem;color:#bcd3e3}
+.kpi.hl{background:#F6D55C;color:#14324A}.kpi.hl .l{color:#3d4f5c}
+.bars{margin-top:16px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:.85rem;margin:5px 0}
+.bar .t{height:12px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#F6D55C;border-radius:6px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#E8F1F7}
+.bar .c{text-align:right;color:#E8F1F7}
+.note{font-size:.8rem;color:#bcd3e3;margin:10px 0 0}
+table.ref{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.ref th,table.ref td{text-align:left;padding:8px 10px;border-bottom:1px solid #dde7ef}
+table.ref th{background:#2A6F97;color:#fff;font-weight:600}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#E8F1F7;border-radius:14px;padding:18px 22px;margin-top:28px}
+.cta a.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:#1F6E9C;color:#fff;text-decoration:none;font-weight:700}
+details{background:#fff;border-radius:10px;padding:12px 16px;margin:8px 0;box-shadow:0 1px 2px rgba(20,50,74,.06)}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid #dde7ef;font-size:.9rem;color:#4A6A80}
+footer .in{padding-top:18px;padding-bottom:24px}
+footer a{margin-right:16px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F6E9C"/><path d="M32 12 12 29h6v21h28V29h6z" fill="#fff"/><path d="M32 37h-6M32 37v-7M32 37h6" stroke="#F6D55C" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="37" r="4.5" fill="#F6D55C"/></svg><span><b>heim<span>schlau</span></b><small>SMART HOME · VORLAGEN</small></span></a>
+<nav><a href="/">Start</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+</div></header>
+
+<main>
+<p><span class="badge">Rechner</span><span class="badge">Stand Dezember 2026</span></p>
+<h1>Standby-Rechner: Was kostet dich Standby-Strom im Jahr?</h1>
+<p class="lead">Fernseher, Receiver, Spielkonsole, Drucker: Viele Geräte ziehen Strom, obwohl sie scheinbar aus sind. Passe die Liste an deinen Haushalt an – der Rechner zeigt, was dich das im Jahr kostet und wie viel du durch Abschalten sparst.</p>
+
+<div class="card">
+<div class="wrap">
+<table class="dev" id="tbl">
+<thead><tr><th>Gerät</th><th>Standby (W)</th><th>Std./Tag im Standby</th><th>Anzahl</th><th>Abschalten?</th><th style="text-align:right">Kosten/Jahr</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="tools">
+<button type="button" class="add" id="add">+ Gerät hinzufügen</button>
+<button type="button" class="reset" id="reset">Beispielliste wiederherstellen</button>
+<div><label for="price">Strompreis (ct/kWh)</label><input type="number" id="price" value="37" min="5" max="80" step="0.1" style="width:110px"></div>
+<div><label for="how">Abschalten mit</label>
+<select id="how">
+<option value="strip">Schaltbarer Steckdosenleiste</option>
+<option value="plug">Smarter Steckdose (eigener Verbrauch ca. 0,6 W)</option>
+</select></div>
+</div>
+<p class="hint">Bei „Abschalten?“ markierst du Geräte, die du komplett vom Strom trennen würdest. Router und Kühlschrank laufen meist bewusst durch – die lässt du ohne Haken.</p>
+</div>
+
+<section class="results" aria-live="polite">
+<h2>Dein Ergebnis</h2>
+<div class="kpis">
+<div class="kpi"><div class="v" id="k_w">–</div><div class="l">Standby-Leistung gesamt</div></div>
+<div class="kpi"><div class="v" id="k_kwh">–</div><div class="l">Standby-Strom pro Jahr</div></div>
+<div class="kpi"><div class="v" id="k_cost">–</div><div class="l">Kosten pro Jahr</div></div>
+<div class="kpi hl"><div class="v" id="k_save">–</div><div class="l">Ersparnis durch Abschalten</div></div>
+</div>
+<div class="bars" id="bars"></div>
+<p class="note" id="k_note"></p>
+</section>
+
+<div class="cta">
+<div style="flex:1;min-width:240px"><b>Rechnet sich ein Balkonkraftwerk für dich?</b><br><span class="muted">Mit dem kostenlosen Balkonkraftwerk-Rechner siehst du Ertrag, Ersparnis und Amortisation.</span></div>
+<a class="btn" href="/rechner/balkonkraftwerk/">Zum Balkonkraftwerk-Rechner</a>
+</div>
+
+<h2>So rechnet der Standby-Rechner</h2>
+<p><b>Leistung × Stunden pro Tag × 365 × Anzahl = Kilowattstunden im Jahr.</b> Multipliziert mit deinem Strompreis ergibt das die Kosten. Für die Ersparnis zählen nur Geräte mit Haken. Nutzt du smarte Steckdosen, zieht der Rechner deren eigenen Verbrauch von etwa 0,6 W rund um die Uhr wieder ab – bei sehr sparsamen Geräten lohnt sich das deshalb nicht.</p>
+<p>Beispiel: Ein Receiver mit 8 W, der 20 Stunden am Tag im Standby ist, verbraucht 8 × 20 × 365 = 58,4 kWh im Jahr. Bei 37 ct/kWh sind das rund 21,60 €.</p>
+
+<h2>Typische Standby-Werte (Richtwerte)</h2>
+<table class="ref">
+<tr><th>Gerät</th><th>Typischer Standby-Verbrauch</th></tr>
+<tr><td>Fernseher (neueres Modell)</td><td>0,3–1 W</td></tr>
+<tr><td>Fernseher (älter als ca. 10 Jahre)</td><td>3–10 W</td></tr>
+<tr><td>Sat- oder Kabel-Receiver</td><td>5–12 W</td></tr>
+<tr><td>Spielkonsole mit Schnellstart-Modus</td><td>8–15 W</td></tr>
+<tr><td>Soundbar, Stereoanlage</td><td>1–6 W</td></tr>
+<tr><td>Drucker, Multifunktionsgerät</td><td>1–5 W</td></tr>
+<tr><td>PC, ausgeschaltet am Netz</td><td>1–3 W</td></tr>
+<tr><td>Kaffeevollautomat</td><td>1–3 W</td></tr>
+<tr><td>Smart Speaker</td><td>2–4 W</td></tr>
+<tr><td>WLAN-Router (läuft dauerhaft)</td><td>6–12 W</td></tr>
+</table>
+<p class="hint">Den genauen Wert deiner Geräte misst du am einfachsten mit einem Strommessgerät für die Steckdose oder einer smarten Steckdose mit Verbrauchsanzeige.</p>
+
+<h2>Häufige Fragen</h2>
+<details><summary>Wie viel kostet Standby im Durchschnitt?</summary>
+<p>Das hängt stark von Alter und Anzahl der Geräte ab. In vielen Haushalten kommen 20–60 W Standby-Leistung zusammen. Das sind rund 175–525 kWh im Jahr, bei 37 ct/kWh also etwa 65–195 €.</p></details>
+<details><summary>Lohnt sich eine smarte Steckdose zum Stromsparen?</summary>
+<p>Bei Geräten mit hohem Standby-Verbrauch wie alten Receivern oder Spielkonsolen ja. Bei modernen Fernsehern mit unter 1 W Standby verbraucht die smarte Steckdose selbst oft mehr, als sie einspart. Dann ist eine schaltbare Steckdosenleiste die bessere Wahl.</p></details>
+<details><summary>Schadet es Geräten, wenn ich sie ganz vom Strom trenne?</summary>
+<p>Meist nicht. Ausnahmen: Manche Receiver und Fernseher laden nachts Updates oder Programmdaten, Drucker reinigen beim Einschalten die Düsen und verbrauchen dabei Tinte. Router, Kühlschrank und Gefriergerät solltest du nicht abschalten.</p></details>
+<details><summary>Wie finde ich den Standby-Verbrauch meines Geräts?</summary>
+<p>Ein Blick ins Datenblatt oder auf das Typenschild hilft manchmal. Zuverlässiger ist ein Strommessgerät zwischen Steckdose und Stecker – einige Minuten im Standby messen und den Wert in den Rechner übernehmen.</p></details>
+
+<p class="hint" style="margin-top:28px">Standardwerte: durchschnittlicher Haushaltsstrompreis 2026 laut BDEW-Strompreisanalyse (37,0 ct/kWh); CO₂-Emissionsfaktor des deutschen Strommix 2024 laut Umweltbundesamt (363 g/kWh). Gerätewerte sind Richtwerte. Alle Angaben ohne Gewähr.</p>
+</main>
+
+<footer><div class="in">© 2026 Heimschlau · <a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="https://www.etsy.com/de/shop/Heimschlau">Etsy-Shop</a></div></footer>
+
+<script>
+(function(){
+  var DEFAULTS = [
+    ['Fernseher', 0.5, 20, 1, true],
+    ['Sat-/Kabel-Receiver', 8, 20, 1, true],
+    ['Spielkonsole (Schnellstart)', 10, 21, 1, true],
+    ['Soundbar', 3, 20, 1, true],
+    ['Drucker', 3, 23.5, 1, true],
+    ['PC mit Monitor (aus)', 2, 18, 1, true],
+    ['Kaffeevollautomat', 2, 23, 1, false],
+    ['Smart Speaker', 2.5, 24, 2, false],
+    ['WLAN-Router (Dauerbetrieb)', 8, 24, 1, false]
+  ];
+  var PLUG_W = 0.6, CO2 = 0.363;
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(v, d){ return v.toLocaleString('de-DE', {minimumFractionDigits:d||0, maximumFractionDigits:d||0}); };
+  var num = function(el, d){ var v = parseFloat(String(el.value).replace(',', '.')); return isFinite(v) ? v : d; };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  function addRow(r){
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="text" class="n" value="' + esc(r[0]) + '" aria-label="Gerät"></td>' +
+      '<td><input type="number" class="w" min="0" max="500" step="0.1" value="' + r[1] + '" aria-label="Standby-Leistung in Watt"></td>' +
+      '<td><input type="number" class="h" min="0" max="24" step="0.5" value="' + r[2] + '" aria-label="Stunden pro Tag im Standby"></td>' +
+      '<td><input type="number" class="q" min="0" max="50" step="1" value="' + r[3] + '" aria-label="Anzahl"></td>' +
+      '<td style="text-align:center"><input type="checkbox" class="o"' + (r[4] ? ' checked' : '') + ' aria-label="Abschalten"></td>' +
+      '<td class="cost">–</td>' +
+      '<td><button type="button" class="del" aria-label="Gerät entfernen">×</button></td>';
+    tr.querySelector('.del').addEventListener('click', function(){ tr.remove(); calc(); });
+    tr.querySelectorAll('input').forEach(function(i){ i.addEventListener('input', calc); i.addEventListener('change', calc); });
+    $('rows').appendChild(tr);
+  }
+
+  function fill(){ $('rows').innerHTML = ''; DEFAULTS.forEach(addRow); calc(); }
+
+  function calc(){
+    var price = Math.max(0, num($('price'), 37)) / 100;
+    var plug = $('how').value === 'plug';
+    var tW = 0, tKwh = 0, saveKwh = 0, list = [];
+    document.querySelectorAll('#rows tr').forEach(function(tr){
+      var w = Math.max(0, num(tr.querySelector('.w'), 0));
+      var h = Math.min(24, Math.max(0, num(tr.querySelector('.h'), 0)));
+      var q = Math.max(0, num(tr.querySelector('.q'), 0));
+      var off = tr.querySelector('.o').checked;
+      var kwh = w * h * 365 * q / 1000;
+      tW += w * q; tKwh += kwh;
+      if (off) {
+        var s = kwh - (plug ? PLUG_W * 8760 * q / 1000 : 0);
+        saveKwh += s;
+      }
+      tr.querySelector('.cost').textContent = fmt(kwh * price, 2) + ' €';
+      list.push([tr.querySelector('.n').value || 'Gerät', kwh * price]);
+    });
+    $('k_w').textContent = fmt(tW, 1) + ' W';
+    $('k_kwh').textContent = fmt(tKwh) + ' kWh';
+    $('k_cost').textContent = fmt(tKwh * price) + ' €';
+    $('k_save').textContent = (saveKwh >= 0 ? '' : '−') + fmt(Math.abs(saveKwh * price)) + ' €/Jahr';
+    $('k_note').textContent = saveKwh >= 0
+      ? 'Abschalten spart ' + fmt(saveKwh) + ' kWh und rund ' + fmt(saveKwh * CO2) + ' kg CO₂ im Jahr' + (plug ? ' – nach Abzug des Eigenverbrauchs der smarten Steckdosen.' : '.')
+      : 'Achtung: Die smarten Steckdosen verbrauchen hier mehr Strom, als sie einsparen. Eine schaltbare Steckdosenleiste ist für diese Geräte günstiger.';
+    list.sort(function(a, b){ return b[1] - a[1]; });
+    var max = list.length ? list[0][1] || 1 : 1;
+    $('bars').innerHTML = list.slice(0, 6).map(function(x){
+      return '<div class="bar"><span class="n">' + esc(x[0]) + '</span><span class="t"><i style="width:' + Math.max(1, x[1] / max * 100).toFixed(1) + '%"></i></span><span class="c">' + fmt(x[1], 2) + ' €</span></div>';
+    }).join('');
+  }
+
+  $('add').addEventListener('click', function(){ addRow(['Neues Gerät', 1, 20, 1, true]); calc(); var r = $('rows').lastElementChild; r.querySelector('.n').select(); });
+  $('reset').addEventListener('click', fill);
+  $('price').addEventListener('input', calc);
+  $('how').addEventListener('change', calc);
+  fill();
+})();
+</script>
+</body>
+</html>
